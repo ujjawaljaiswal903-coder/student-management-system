@@ -4,17 +4,14 @@ import Student from '../models/Student.js';
 
 const router = Router();
 
-// GET /api/students — list all students
 router.get('/', async (_req, res, next) => {
   try {
-    const students = await Student.find().sort({ createdAt: -1 });
-    res.json(students);
+    res.json(await Student.find().sort({ createdAt: -1 }));
   } catch (error) {
     next(error);
   }
 });
 
-// GET /api/students/:id — get one student
 router.get('/:id', async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
@@ -28,17 +25,14 @@ router.get('/:id', async (req, res, next) => {
   }
 });
 
-// POST /api/students — add a student
 router.post('/', async (req, res, next) => {
   try {
-    const student = await Student.create(req.body);
-    res.status(201).json(student);
+    res.status(201).json(await Student.create(req.body));
   } catch (error) {
     next(error);
   }
 });
 
-// PUT /api/students/:id — update a student
 router.put('/:id', async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
@@ -55,7 +49,6 @@ router.put('/:id', async (req, res, next) => {
   }
 });
 
-// DELETE /api/students/:id — remove a student
 router.delete('/:id', async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {

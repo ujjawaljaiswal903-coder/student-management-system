@@ -21,7 +21,6 @@ app.use((req, res) => {
   res.status(404).json({ message: `Route not found: ${req.method} ${req.originalUrl}` });
 });
 
-// Central error handler: validation and duplicate-key errors become helpful responses.
 app.use((error, _req, res, _next) => {
   if (error.code === 11000) {
     const field = Object.keys(error.keyPattern ?? {})[0] ?? 'field';
